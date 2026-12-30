@@ -34,8 +34,9 @@ Usage
 -----
 
 The ``FilterMixin`` allows to use pagination together with filtering:
-the ``page`` query parameter is removed from the data passed to the
-filterset, so it is never treated as a filter value.
+the page number is removed from the data passed to the filterset, so it is
+never treated as a filter value. The parameter name is taken from the view's
+``page_kwarg`` attribute, ``page`` by default.
 
 .. code-block:: python
 
@@ -56,6 +57,29 @@ filterset, so it is never treated as a filter value.
         filterset_class = CustomFilterSet
         paginate_by = 12
         ...
+
+Why is it needed?
+~~~~~~~~~~~~~~~~~
+
+Suppose a filterset applies default values when no filters are selected:
+
+.. code-block:: python
+
+    from django.http import QueryDict
+
+
+    class UserFilterSet(django_filters.FilterSet):
+        class Meta:
+            model = User
+            fields = ["is_staff"]
+
+        def __init__(self, data=None, **kwargs):
+            super().__init__(data or QueryDict("is_staff=true"), **kwargs)
+
+The first page, ``/``, shows only staff users. Without the mixin, ``/?page=2``
+shows the second page of *all* users: the page number makes ``data`` non-empty,
+so the default values are not applied. With the mixin, both pages show staff
+users only.
 
 Testing
 -------

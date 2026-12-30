@@ -13,18 +13,21 @@ __all__ = ["FilterMixin"]
 
 
 class FilterMixin(filters_views.FilterMixin):
-    """Drop the ``page`` query parameter before it reaches the filterset.
+    """Drop the page number query parameter before it reaches the filterset.
 
-    This lets pagination and filtering be combined in one view without
-    ``page`` being treated as filter data.
+    This lets pagination and filtering be combined in one view without the
+    page number being treated as filter data. The parameter name is taken from
+    the view's ``page_kwarg`` attribute, ``page`` by default.
     """
 
     def get_filterset_kwargs(self, filterset_class: type[FilterSet]) -> dict[str, Any]:
         kwargs = super().get_filterset_kwargs(filterset_class)
 
-        if kwargs["data"] is not None and "page" in kwargs["data"]:
+        page_kwarg = getattr(self, "page_kwarg", "page")
+
+        if kwargs["data"] is not None and page_kwarg in kwargs["data"]:
             data = kwargs["data"].copy()
-            del data["page"]
+            del data[page_kwarg]
             kwargs["data"] = data
 
         return kwargs

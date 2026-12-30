@@ -1,6 +1,12 @@
 Changes
 -------
 
+0.2.2 (2026-12-30)
+~~~~~~~~~~~~~~~~~~
+
+* ``FilterMixin`` now removes the parameter named by the view's ``page_kwarg``
+  instead of always removing ``page``.
+
 0.2.1 (2026-11-13)
 ~~~~~~~~~~~~~~~~~~
 

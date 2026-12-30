@@ -4,7 +4,7 @@ requires = [ "hatch-fancy-pypi-readme>=24.1", "hatchling>=1.27" ]
 
 [project]
 name = "django-filters-mixin"
-version = "0.2.1"
+version = "0.2.2"
 description = "Simple integration between django-filter and Django pagination."
 license = "BSD-3-Clause"
 license-files = [ "LICENSE" ]
@@ -40,13 +40,13 @@ urls.homepage = "https://github.com/bashu/django-filters-mixin/"
 
 [dependency-groups]
 dev = [
-  "coverage==7.17.2",
+  "coverage==7.18.1",
   "django-upgrade==1.33.0",
   "pre-commit==4.7.0",
   "pytest==9.2.0",
   "pytest-django==4.14.0",
   "pytest-sugar==1.1.1",
-  "ruff==0.17.4",
+  "ruff==0.17.8",
 ]
 
 [tool.hatch]

@@ -20,6 +20,8 @@ jobs:
         run: |
           uv tool install --python ${{ matrix.python-version }} tox --with tox-uv --with tox-gh
       - name: Run tests
+        env:
+          TOX_GH_MAJOR_MINOR: ${{ matrix.python-version }}
         run: tox
 
   coverage:
@@ -38,6 +40,6 @@ jobs:
       - name: Run tests with coverage
         run: uv run --group dev coverage run -m pytest
       - name: Coverage comment
-        uses: py-cov-action/python-coverage-comment-action@v4.6
+        uses: py-cov-action/python-coverage-comment-action@v4.7
         with:
           GITHUB_TOKEN: ${{ github.token }}

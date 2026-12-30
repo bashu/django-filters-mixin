@@ -34,8 +34,9 @@ Usage
 -----
 
 The ``FilterMixin`` allows to use pagination together with filtering:
-the ``page`` query parameter is removed from the data passed to the
-filterset, so it is never treated as a filter value.
+the page number is removed from the data passed to the filterset, so it is
+never treated as a filter value. The parameter name is taken from the view's
+``page_kwarg`` attribute, ``page`` by default.
 
 .. code-block:: python
 

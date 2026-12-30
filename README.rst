@@ -57,6 +57,29 @@ filterset, so it is never treated as a filter value.
         paginate_by = 12
         ...
 
+Why is it needed?
+~~~~~~~~~~~~~~~~~
+
+Suppose a filterset applies default values when no filters are selected:
+
+.. code-block:: python
+
+    from django.http import QueryDict
+
+
+    class UserFilterSet(django_filters.FilterSet):
+        class Meta:
+            model = User
+            fields = ["is_staff"]
+
+        def __init__(self, data=None, **kwargs):
+            super().__init__(data or QueryDict("is_staff=true"), **kwargs)
+
+The first page, ``/``, shows only staff users. Without the mixin, ``/?page=2``
+shows the second page of *all* users: the page number makes ``data`` non-empty,
+so the default values are not applied. With the mixin, both pages show staff
+users only.
+
 Testing
 -------
 

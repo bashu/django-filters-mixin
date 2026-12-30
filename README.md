@@ -1,11 +1,8 @@
 # django-filters-mixin
 
 [![PyPI version](https://badge.fury.io/py/django-filters-mixin.svg)](https://badge.fury.io/py/django-filters-mixin)
-
 [![Python versions](https://img.shields.io/pypi/pyversions/django-filters-mixin.svg)](https://pypi.python.org/pypi/django-filters-mixin/)
-
 [![Django versions](https://img.shields.io/pypi/djversions/django-filters-mixin.svg)](https://pypi.python.org/pypi/django-filters-mixin/)
-
 [![Tests](https://github.com/bashu/django-filters-mixin/actions/workflows/test.yml/badge.svg)](https://github.com/bashu/django-filters-mixin/actions/workflows/test.yml)
 
 Simple integration between [django-filter](https://github.com/carltongibson/django-filter) and [pagination](https://docs.djangoproject.com/en/stable/topics/pagination/).

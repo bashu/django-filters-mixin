@@ -6,8 +6,8 @@
 |---------------------------- | -------: | -------: | -------: | --------: |
 | src/filters/\_\_init\_\_.py |        0 |        0 |     100% |           |
 | src/filters/models.py       |        0 |        0 |     100% |           |
-| src/filters/views.py        |       12 |        0 |     100% |           |
-| **TOTAL**                   |   **12** |    **0** | **100%** |           |
+| src/filters/views.py        |       13 |        0 |     100% |           |
+| **TOTAL**                   |   **13** |    **0** | **100%** |           |
 
 
 ## Setup coverage badge

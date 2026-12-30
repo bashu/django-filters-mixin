@@ -4,7 +4,7 @@ requires = [ "hatch-fancy-pypi-readme>=24.1", "hatchling>=1.27" ]
 
 [project]
 name = "django-filters-mixin"
-version = "0.2.2"
+version = "0.2.3"
 description = "Simple integration between django-filter and Django pagination."
 license = "BSD-3-Clause"
 license-files = [ "LICENSE" ]
@@ -50,10 +50,10 @@ dev = [
 ]
 
 [tool.hatch]
-metadata.hooks.fancy-pypi-readme.content-type = "text/x-rst"
-metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.rst" }, { text = "\n" }, { path = "CHANGES.rst" } ]
+metadata.hooks.fancy-pypi-readme.content-type = "text/markdown"
+metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.md" }, { text = "\n" }, { path = "CHANGES.md" } ]
 build.targets.wheel.packages = [ "src/filters" ]
-build.targets.sdist.only-include = [ "src", "CHANGES.rst", "README.rst" ]
+build.targets.sdist.only-include = [ "src", "CHANGES.md", "README.md" ]
 
 # ==== ruff ====
 [tool.ruff]

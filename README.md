@@ -47,46 +47,6 @@ class CustomFilterView(FilterMixin, FilterView):
     ...
 ```
 
-### Why is it needed?
-
-Suppose a filterset applies default values when no filters are selected:
-
-```python
-from django.http import QueryDict
-
-
-class UserFilterSet(django_filters.FilterSet):
-    class Meta:
-        model = User
-        fields = ["is_staff"]
-
-    def __init__(self, data=None, **kwargs):
-        super().__init__(data or QueryDict("is_staff=true"), **kwargs)
-```
-
-The first page, `/`, shows only staff users. Without the mixin, `/?page=2`
-shows the second page of *all* users: the page number makes `data` non-empty,
-so the default values are not applied. With the mixin, both pages show staff
-users only.
-
-## Testing
-
-The test suite uses [pytest](https://pytest.org/) and
-[pytest-django](https://pytest-django.readthedocs.io/), and runs entirely
-against an in-memory SQLite database - no external database setup is
-required:
-
-```console
-$ uv run --group dev pytest
-```
-
-For testing against the full matrix of supported Python and Django versions,
-install tox (`pip install tox`) and run `tox` from the source checkout:
-
-```console
-$ tox
-```
-
 ## Contributing
 
 If you've found a bug, implemented a feature or customized the template and
